@@ -1,1 +1,5 @@
-
+backend:
+name: git-gateway
+repo: Lin_tang.jualbeli/LintangA18
+client_id: Ov23liV6QJHDwm6SnCMM
+client_secret: 5e2b954a7f8fa769d3a2ea5a1abea759a58da0cb
