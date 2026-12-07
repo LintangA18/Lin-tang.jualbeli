@@ -1,0 +1,30 @@
+name: Build A188 Ad Video
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+
+      - name: Create video
+        run: |
+          mkdir -p output
+          ffmpeg -y \
+            -f lavfi -i "color=c=0x071126:s=1080x1920:d=60:r=30" \
+            -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='A18 LIN-TANG':fontsize=88:fontcolor=white:x=(w-text_w)/2:y=(h-text_h)/2" \
+            -c:v libx264 -pix_fmt yuv420p -t 60 output/a188-iklan.mp4
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: a188-iklan
+          path: output/a188-iklan.mp4
+          retention-days: 14
